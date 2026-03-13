@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍺 Drink Together</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Tela de Lobby -->
+  <div id="lobby-screen" class="screen active">
+    <div class="lobby-container">
+      <h1>🍺 Drink Together</h1>
+      <p class="subtitle">Beba com os amigos enquanto joga</p>
+      
+      <div class="lobby-form">
+        <input type="text" id="player-name" placeholder="Seu nome" maxlength="15" required>
+        <input type="number" id="player-weight" placeholder="Seu peso (kg)" value="75" min="40" max="200">
+        
+        <div class="lobby-actions">
+          <button id="create-room-btn" class="btn btn-primary">Criar Sala</button>
+          <div class="or-divider">ou</div>
+          <input type="text" id="room-code-input" placeholder="Código da sala" maxlength="6">
+          <button id="join-room-btn" class="btn btn-secondary">Entrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela Principal -->
+  <div id="main-screen" class="screen">
+    <div class="header">
+      <div class="header-left">
+        <h2>🍺 Drink Together</h2>
+      </div>
+      <div class="header-center">
+        <span id="room-code-display" class="room-code">Sala: #XXXX</span>
+      </div>
+      <div class="header-right">
+        <span id="player-stats"></span>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <!-- Coluna Esquerda: Placar -->
+      <div class="column left-column">
+        <h3>🏆 Placar</h3>
+        <div id="scoreboard" class="scoreboard">
+          <!-- Preenchido dinamicamente -->
+        </div>
+      </div>
+
+      <!-- Coluna Central: Botão -->
+      <div class="column center-column">
+        <button id="drink-btn" class="drink-button">
+          <span class="drink-icon">🍺</span>
+          <span class="drink-text">BEBER SHOT</span>
+        </button>
+        <div id="my-stats" class="my-stats">
+          <div class="stat-item">
+            <span class="stat-label">Shots:</span>
+            <span id="my-shots" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">BAC:</span>
+            <span id="my-bac" class="stat-value">0.0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: YouTube Player -->
+      <div class="column right-column">
+        <h3>🎵 Música Sincronizada</h3>
+        <div id="youtube-controls" class="youtube-controls" style="display: none;">
+          <input type="text" id="youtube-url" placeholder="Cole o link do YouTube">
+          <button id="load-video-btn" class="btn btn-small">Carregar</button>
+        </div>
+        <div id="youtube-player-container">
+          <div id="player"></div>
+          <p id="no-video-msg" class="no-video">Host pode adicionar música</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notificações -->
+    <div id="notifications"></div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
